@@ -1,0 +1,33 @@
+FROM flagsmith/flagsmith:2.295.2
+
+USER root
+
+RUN apk add --no-cache postgresql-15 postgresql-15-client postgresql-15-contrib curl
+
+COPY --from=ghcr.io/astral-sh/uv:0.9 /uv /usr/local/bin/uv
+
+WORKDIR /opt/incident-replay
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    UV_PROJECT_ENVIRONMENT=/opt/incident-replay/.venv
+
+COPY pyproject.toml uv.lock README.md ./
+RUN uv sync --frozen --no-dev --no-install-project
+
+COPY src ./src
+COPY fixtures ./fixtures
+COPY captures/.gitkeep ./captures/.gitkeep
+RUN uv sync --frozen --no-dev
+
+COPY deploy/start_space.sh /opt/incident-replay/start_space.sh
+RUN chmod +x /opt/incident-replay/start_space.sh \
+    && mkdir -p /opt/incident-replay/captures \
+    && chown -R nobody:nobody /opt/incident-replay /tmp
+
+USER nobody
+
+EXPOSE 7860
+
+ENTRYPOINT []
+CMD ["/opt/incident-replay/start_space.sh"]
