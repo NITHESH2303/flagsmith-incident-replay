@@ -2,6 +2,10 @@
 
 Controlled Flagsmith incident replay and human-approved remediation for Toggle Wars (Tracks 2 & 3).
 
+**Live Public Demo (Self-Hosted Flagsmith `v2.295.2` + PostgreSQL + Google ADK + Vue 3 Studio):**
+* **App URL:** https://nitheshcodes-flagsmith-incident-replay.hf.space
+* **Hugging Face Space:** https://huggingface.co/spaces/nitheshcodes/flagsmith-incident-replay
+
 When an invoice CSV import fails—or returns `200 OK` while silently dropping a record—Incident Replay isolates the exact Flagsmith flag or 2-flag interaction using the official Flagsmith SDK, asks for explicit human approval before touching Flagsmith, applies the change via the Flagsmith Management API, and verifies recovery on the live `/import` endpoint.
 
 ## 5-Minute Quickstart (Self-Hosted Flagsmith)
