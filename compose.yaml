@@ -1,0 +1,42 @@
+name: incident-replay
+x-flagsmith: &flagsmith
+  image: flagsmith/flagsmith:2.295.2
+  environment:
+    DATABASE_URL: postgresql://demo:demo@db:5432/flagsmith
+    DJANGO_ALLOWED_HOSTS: ${FLAGSMITH_ALLOWED_HOSTS:-localhost,127.0.0.1}
+    DJANGO_SECRET_KEY: ${FLAGSMITH_SECRET_KEY:-local-demo-only}
+    FLAGSMITH_DOMAIN: ${FLAGSMITH_DOMAIN:-localhost:18720}
+    USE_POSTGRES_FOR_ANALYTICS: "true"
+    TASK_RUN_METHOD: SYNCHRONOUSLY
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: flagsmith
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U demo -d flagsmith"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  migrate:
+    <<: *flagsmith
+    command: migrate
+    depends_on:
+      db:
+        condition: service_healthy
+  flagsmith:
+    <<: *flagsmith
+    command: serve
+    ports:
+      - "127.0.0.1:18720:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  data:

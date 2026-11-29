@@ -1,0 +1,3 @@
+invoice_id,amount,description
+INV-1,10.0,Valid row
+INV-2,bad_amt,Corrupt amount

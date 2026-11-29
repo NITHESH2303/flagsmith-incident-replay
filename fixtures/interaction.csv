@@ -1,0 +1,5 @@
+invoice_id,amount,description
+INV-1,10.0,"Line 1
+Line 2"
+INV-2,20.0,Standard shipping
+INV-3,30.0,Priority support

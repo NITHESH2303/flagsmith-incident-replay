@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.DS_Store
+.env
+*.local.json
+captures/*
+!captures/.gitkeep
+frontend/node_modules/

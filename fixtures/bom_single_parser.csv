@@ -1,0 +1,4 @@
+﻿invoice_id,amount,description
+INV-1,10.0,Standard shipping
+INV-2,20.0,Priority support
+INV-3,30.0,Annual plan
