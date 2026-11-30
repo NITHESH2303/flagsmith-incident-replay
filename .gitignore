@@ -7,3 +7,4 @@ __pycache__/
 captures/*
 !captures/.gitkeep
 frontend/node_modules/
+/AGENTS.md
